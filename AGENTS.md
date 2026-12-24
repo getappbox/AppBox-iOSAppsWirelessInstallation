@@ -72,6 +72,13 @@ Everything below is a format or interface with a producer in one repo and a cons
 | `AppBoxTests/` | XCTest target (pure Swift). |
 | `.github/workflows/` | `xcodebuild.yml` (build + test, on `master` and `develop`), `gh-pages.yml` (docs). |
 | `docs/` | mkdocs site (published to GitHub Pages — keep planning docs OUT of here). |
+| `docs-theme/` | One template for that site: the tags chat apps read for link previews. |
+
+**The docs are part of the app.** A push to `master` publishes them, so they describe the released version. Every released version opens them from its help buttons, so never remove or rename a page or an anchor without leaving something at the old address:
+
+- `Features/keepsamelink/` carries anchors of older headings on purpose. AppBox 4.x opens `#12-install-previous-versions` together with a text fragment (`:~:text=How to Create Two Different Links…`) from "Don't show previous versions". Browsers prefer the text if the page has it, and it belongs to another section, so don't use that sentence there again.
+- The four former FAQ pages are small `index.html` files that lead to the answer on the FAQ page.
+- Preview with `pip install mkdocs-material mkdocs-awesome-pages-plugin mkdocs-minify-plugin` and `mkdocs serve`. `mkdocs build --strict` fails on broken links and anchors.
 
 ## Dependencies
 

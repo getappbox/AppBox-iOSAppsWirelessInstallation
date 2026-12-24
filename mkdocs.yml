@@ -1,7 +1,10 @@
 site_name: AppBox Docs
-site_description: AppBox Documentation
+site_description: AppBox turns an .ipa into an install link for your testers. Guides for the Mac app, the command line and fastlane.
 site_url: https://docs.getappbox.com
-copyright: Copyright © AppBox
+copyright: >-
+  Copyright © AppBox &middot;
+  <a href="https://getappbox.com">Website</a> &middot;
+  <a href="https://getappbox.com/privacy-policy/">Privacy Policy</a>
 repo_url: https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation
 repo_name: AppBox
 remote_branch: gh-pages
@@ -24,6 +27,10 @@ theme:
   language: 'en'
   logo: Images/AppBoxIcon.png
   favicon: Images/AppBoxIcon.png
+  # The fonts of the reader's device, as on getappbox.com. Material would load Google's otherwise.
+  font: false
+  # Only holds main.html, with the tags chat apps read for link previews.
+  custom_dir: docs-theme
   palette:
   - media: "(prefers-color-scheme: light)"
     scheme: default
@@ -42,13 +49,23 @@ theme:
     - navigation.top
     - navigation.tracking
     - navigation.indexes
+    - navigation.footer
     - search.suggest
     - search.highlight
     - search.share
     - content.code.annotate
     - content.code.copy
 
+extra_css:
+  - stylesheets/extra.css
+
 markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      permalink_title: Link to this section
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -63,3 +80,11 @@ plugins:
   - awesome-pages
   - minify:
       minify_html: true
+
+# Mentions broken links and anchors while building. AppBox's help buttons open these pages.
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn

@@ -1,22 +1,27 @@
 ---
-hide:
-  - toc
+title: Upload Chunk Size
+description: Choose how much of a large IPA AppBox sends to Dropbox at once.
 ---
+
 # Upload Chunk Size
-Chunk size determines how large IPA files are uploaded in segments. The default chunk size is 100MB, meaning AppBox uploads IPA files in 100MB partitions. You can adjust the chunk size in AppBox Preferences (⌘ + ,).
 
-![](../Images/ABUploadChunkSize.webp)
+AppBox sends an IPA of more than 150 MB in parts, 100 MB at a time by default. You can choose a size between 10 and 150 MB in **Preferences > General**. A smaller IPA is sent in one piece, whatever you choose.
 
-#### Examples -
-150 MB means, If you'll try to upload a 2GB IPA then AppBox will break IPA into 14 part and upload them separately
+![AppBox Preferences, with an arrow to the upload chunk size](../Images/ABUploadChunkSize.webp){ width=2076 height=1258 loading=lazy }
 
-`2GB = 2048MB` `2048/150 = 13.65 ~= 14` Now AppBox will break 2 GB IPA into 14 part and here 13 part will be equally separated into 150MB and last part will be the size of 98MB
+## Which size is best?
 
-`(13 * 150) + 98 = 2048MB = 2GB`
+- **On an unstable connection, choose a small one.** When the connection breaks, AppBox only repeats the part it was sending.
+- **On a fast and stable connection, choose a large one.** Fewer parts mean fewer requests.
 
+## Example { #examples- }
 
-Similarly, if you'll select 100MB chunk size in preferences, AppBox will break 2GB (2048MB) IPA file into 21 part
+A 2 GB IPA (2048 MB) is sent like this:
 
-`2GB = 2048MB` `2048/100 = 20.48 ~= 21` here 20 part will be equally separated into 100MB and last part will be the size of 48MB
+| Chunk size | Parts |
+| --- | --- |
+| 50 MB | 40 × 50 MB + 48 MB |
+| 100 MB | 20 × 100 MB + 48 MB |
+| 150 MB | 13 × 150 MB + 98 MB |
 
-`(20 * 100) + 48 = 2048 MB = 2GB`
+On the command line, use `--chunksize` with any number from 1 to 150. See [Install Page Settings](../CommandLineInterface/index.md#install-page-settings).

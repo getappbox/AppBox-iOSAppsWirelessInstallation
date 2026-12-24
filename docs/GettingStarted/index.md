@@ -1,21 +1,32 @@
 ---
 title: Getting Started
+description: Install AppBox on your Mac, link your Dropbox, export an IPA your testers can install, upload it and share the link.
 hide:
   - navigation
 ---
 
+# Getting Started
+
+You need:
+
+- a Mac with macOS 15 Sequoia or later
+- a [Dropbox](https://www.dropbox.com) account; a free one is enough to begin with
+- an app signed for [development, ad hoc or enterprise distribution](#export-an-ipa)
+
 ## Installation
 
-AppBox requires macOS 15 Sequoia or later.
-
 ### 1. Quick Install
-You can install AppBox by running following command in your terminal -
+
+Run this in Terminal:
+
 ```bash
-curl -s https://getappbox.com/install.sh | bash
+curl -fsSL https://getappbox.com/install.sh | bash
 ```
 
+It downloads the latest release and puts AppBox into your Applications folder.
+
 ### 2. Using Homebrew
-You can install AppBox via Homebrew by running following command in your terminal -
+
 ```bash
 brew install --cask appbox
 ```
@@ -23,14 +34,61 @@ brew install --cask appbox
 Update it later with `brew upgrade --cask appbox`.
 
 ### 3. Manual Install
-If you face any issue using above commands then you can manually install AppBox by downloading [AppBox.dmg](https://getappbox.com/download/). Open the DMG and drag `AppBox.app` into your `Applications` folder.
 
-Every release also attaches `AppBox.dmg` and `AppBox.app.zip` directly, along with `appboxcli.zip` for the standalone command-line tool, see [Releases](https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/releases/latest).
+Download [AppBox.dmg](https://getappbox.com/download/), open it and drag AppBox into your Applications folder.
 
-## How to use AppBox 
-1. Open AppBox.
-2. Link your Dropbox account to AppBox by signing in with your Dropbox account.
-3. Drag and drop your .ipa file into AppBox or select it through the file browser.
-4. Click "Upload IPA" button to upload the app and generate install URL.
-5. AppBox creates a secure installation link that you can share with your team or testers.
-6. Users open the link in Safari on their iOS device and install the app with one tap.
+Every [release on GitHub](https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/releases/latest) also comes with `AppBox.app.zip`, and with `appboxcli.zip`, the [command-line tool](../CommandLineInterface/index.md#on-a-build-server) for build servers.
+
+## Link your Dropbox
+
+Open AppBox, click **Connect to Dropbox** and sign in on the Dropbox website.
+
+AppBox only uses its own folder in your Dropbox, `Apps/AppBox - Build, Test and Distribute iOS Apps`. It can't see your other files.
+
+## Export an IPA
+
+In Xcode, choose **Product > Archive**, click **Distribute App** and pick one of these methods:
+
+| Method in Xcode | Also called | Who can install it |
+| --- | --- | --- |
+| Release Testing | Ad hoc | Devices registered in your Apple Developer account |
+| Debugging | Development | Devices registered in your Apple Developer account |
+| Enterprise | In-house | People in your organization. Needs the Apple Developer Enterprise Program |
+
+A build for App Store Connect or TestFlight can't be installed with a link.
+
+!!! tip "A new device needs a new build"
+
+    The registered devices are part of the build. After you register another device, export and upload the app again.
+
+## How to use AppBox
+
+1. Drop the `.ipa` on the AppBox window, or click the window to choose the file.
+
+    ![The AppBox window, with an area to drop an .ipa file](../Images/Readme/AB.webp){ width=1784 height=1088 loading=lazy }
+
+2. Change what you need. All of this is optional:
+
+    - **Email Address** and **Personal Message**: [email the link](../Features/email.md) to your testers.
+    - **Keep the same link for this app**: use [one link for every version](../Features/keepsamelink.md).
+    - **Other Settings…**: choose another folder in your Dropbox, for a [second link](../Features/keepsamelink.md#2-how-to-create-two-different-links-for-the-same-build-with-the-keep-same-link-option).
+
+3. Click **Upload IPA**.
+4. Copy the link and send it, or click **QR Code** and let your testers scan it.
+
+    ![The message "Your link is ready", with the link and the buttons Copy, Open, QR Code and Show in Dashboard](../Images/Readme/ABShareURL.webp){ width=1784 height=1088 loading=lazy }
+
+You find the link again in the [Dashboard](../Features/dashboard.md).
+
+## Install on an iPhone or iPad
+
+1. Open the link in **Safari**. Inside other apps, such as Slack or Gmail, the install button may do nothing.
+2. Tap **Install Application** and confirm with **Install**.
+3. The app appears on the Home Screen.
+
+The first start may need one more step in **Settings**:
+
+- Development and ad hoc builds need [Developer Mode](../FAQ/index.md#developer-mode), on iOS 16 and later.
+- Enterprise builds need you to [trust the developer](../FAQ/index.md#untrusted-developer).
+
+Something doesn't work? See [Problems with installing](../FAQ/index.md#problems-with-installing).

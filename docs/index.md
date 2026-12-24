@@ -1,57 +1,84 @@
 ---
-title: Home
+description: AppBox turns an .ipa into an install link for your testers. Install it, share your first build, keep one link for every version and automate uploads.
 hide:
   - navigation
 ---
 
-AppBox is a tool for iOS developers to deploy Development, Ad-Hoc, and In-house (Enterprise) applications directly to the devices from your Dropbox account.
+# AppBox Docs
 
-## Why AppBox?
-#### 1. Unlimited App Installations     
-Deploy as many apps as you need without any restrictions. Scale your development and testing workflow without worrying about installation limits.
-#### 2. No File Size Restrictions
-Upload apps of any size without limitations. Whether it's a lightweight utility or a resource-heavy game, AppBox handles it all seamlessly.
-#### 3. Never Expire
-Your uploaded apps remain accessible indefinitely. No more worrying about broken links or expired installations disrupting your workflow.
-#### 4. Persistent Installation Links
-Each app gets a unique, permanent installation link that remains consistent across updates. Share once, use forever with automatic version management.
-#### 5. Version History Access
-Install any previous version of your app using the same link. Perfect for testing regressions, comparing versions, or rolling back when needed.
-#### 6. Email Distribution
-Automatically send installation links via email to your team members and beta testers. Streamline your app distribution workflow with built-in notifications.
-#### 7. Smart Upload Recovery
-Automatically resume uploads after network interruptions or failures. Never lose progress on large file uploads due to connectivity issues.
-#### 8. Team Chat Integration
-Connect with Slack, Microsoft Teams, and Google Chat through webhooks. Get instant notifications when new builds are ready for testing.
-#### 9. Centralized Dashboard
-Manage all your uploaded apps from a single, intuitive dashboard. Access and manage all your uploaded builds from this interface.
-#### 10. Fastlane Integration
-Seamlessly integrate with your existing Fastlane workflows. Automate app uploads and distribution as part of your CI/CD pipeline.
+AppBox turns an `.ipa` into an install link. Drop a development, ad hoc or in-house (enterprise) build on the Mac app and send the link. Your testers install the app from Safari on their iPhone or iPad. The build itself is stored in your own Dropbox.
+
+[Get started](GettingStarted/index.md){ .md-button .md-button--primary }
+[Download for Mac](https://getappbox.com/download/){ .md-button }
+
+## Guides
+
+<div class="grid cards" markdown>
+
+-   **[Getting Started](GettingStarted/index.md)**
+
+    Install AppBox, link your Dropbox and share your first build.
+
+-   **[Keep Same Link](Features/keepsamelink.md)**
+
+    One link for every version of an app, with the earlier ones a tap away.
+
+-   **[Email, Slack and Teams](Features/index.md#tell-your-testers)**
+
+    Tell your testers about a new build as soon as it is uploaded.
+
+-   **[Command line](CommandLineInterface/index.md)**
+
+    Upload builds from a script or a build server with `appboxcli`.
+
+-   **[Fastlane](Fastlane/index.md)**
+
+    Add one action to the lane that already builds your app.
+
+-   **[Questions and problems](FAQ/index.md)**
+
+    Limits, how long links work, and what to do when an app doesn't install.
+
+</div>
 
 ## Installation
 
-AppBox requires macOS 15 Sequoia or later.
+AppBox needs macOS 15 Sequoia or later.
+{ #2-using-homebrew }
 
-#### 1. Using curl
-You can install AppBox by running following command in your terminal -
-```bash
-curl -s https://getappbox.com/install.sh | bash
-```
-#### 2. Using Homebrew
-You can install AppBox via Homebrew by running following command in your terminal -
 ```bash
 brew install --cask appbox
 ```
-Update it later with `brew upgrade --cask appbox`.
-#### 3. Manual Install
-If you face any issue using above commands then you can manually install AppBox by downloading [AppBox.dmg](https://getappbox.com/download/). Open the DMG and drag `AppBox.app` into your `Applications` folder.
 
-Every release also attaches `AppBox.dmg` and `AppBox.app.zip` directly, along with `appboxcli.zip` for the standalone command-line tool, see [Releases](https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/releases/latest).
+You can also [download AppBox](https://getappbox.com/download/){ #3-manual-install } or use the [install script](GettingStarted/index.md#1-quick-install){ #1-using-curl }.
 
-## How to use AppBox 
-1. Open AppBox.
-2. Link your Dropbox account to AppBox by signing in with your Dropbox account.
-3. Drag and drop your .ipa file into AppBox or select it through the file browser.
-4. Click "Upload IPA" button to upload the app and generate install URL.
-5. AppBox creates a secure installation link that you can share with your team or testers.
-6. Users open the link in Safari on their iOS device and install the app with one tap.
+## How to use AppBox
+
+1. Drop your `.ipa` on AppBox.
+2. Click **Upload IPA**.
+3. Send the link, or let your testers scan its QR code.
+
+[Getting Started](GettingStarted/index.md) has all the steps, including which builds your testers can install.
+
+## Why AppBox?
+
+- **No install limit.** AppBox doesn't limit how many apps you share or how often they are installed. [Apple and Dropbox have limits](FAQ/index.md#installation-limit) you should know.
+  { #1-unlimited-app-installations }
+- **Large builds.** AppBox uploads them in parts and has no size limit of its own. The build only has to fit into your Dropbox.
+  { #2-no-file-size-restrictions }
+- **Links that keep working.** A link works until you delete the build or its provisioning profile expires.
+  { #3-never-expire }
+- **One link for every version.** With [Keep Same Link](Features/keepsamelink.md), all builds of an app share one link.
+  { #4-persistent-installation-links }
+- **Earlier versions.** Testers can go back to an older build from the same link.
+  { #5-version-history-access }
+- **Email.** AppBox can [send the link](Features/email.md) to your testers when the upload is done.
+  { #6-email-distribution }
+- **Uploads that recover.** If the connection drops, the app waits and goes on when you are back online.
+  { #7-smart-upload-recovery }
+- **Slack and Microsoft Teams.** AppBox can [post new builds](Features/webhooks.md) to your channel.
+  { #8-team-chat-integration }
+- **Dashboard.** [Every build you uploaded](Features/dashboard.md), with its link, its QR code and a way to delete it.
+  { #9-centralized-dashboard }
+- **Automation.** Upload with [fastlane](Fastlane/index.md) or from the [command line](CommandLineInterface/index.md).
+  { #10-fastlane-integration }

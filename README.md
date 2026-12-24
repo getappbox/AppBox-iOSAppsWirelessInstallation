@@ -16,7 +16,7 @@ AppBox is a tool for iOS developers to deploy Development, Ad-Hoc and In-house (
 - ✉️ Auto e-mail app distribution link
 - 🔥 Auto restart upload after network change or failure
 - 🎩 Easy setup assistant to get started in a few minutes
-- 🔧 Slack, Microsoft Teams and Hangout Chat webhook integration
+- 🔧 Slack and Microsoft Teams webhook integration
 - 😘 Dashboard to manage uploaded apps
 - 🚀 Fastlane support [read more](https://github.com/getappbox/fastlane-plugin-appbox)
 
@@ -27,7 +27,7 @@ AppBox requires macOS 15 Sequoia or later.
 ### Using cURL
 You can install AppBox via cURL by running following command in your terminal
 ```bash
-curl -s https://getappbox.com/install.sh | bash
+curl -fsSL https://getappbox.com/install.sh | bash
 ```
 
 ### Using Homebrew
@@ -73,7 +73,7 @@ Every release also attaches `AppBox.dmg` and `AppBox.app.zip` directly, along wi
 ![](docs/Images/Readme/ABPref4.webp)
 
 ### Installation and All Builds WebPage
-![](docs/Images/Readme/ABWeb1.webp)        ![](docs/Images/Readme/ABWeb2.webp)
+<img src="docs/Images/Readme/ABWeb1.webp" width="300" alt="The install page on an iPhone"> <img src="docs/Images/Readme/ABWeb2.webp" width="300" alt="The list of earlier versions on an iPhone">
 
 
 # Contributions

@@ -1,5 +1,9 @@
 nav:
+  - index.md
   - keepsamelink.md
+  - email.md
+  - webhooks.md
+  - dashboard.md
   - moredetails.md
   - downloadipa.md
   - uploadchunksize.md

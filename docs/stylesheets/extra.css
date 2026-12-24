@@ -1,0 +1,78 @@
+/* The colors of getappbox.com, readable on white and on the dark background.
+   Material sets its own for the pair of scheme and primary color, so both are named here. */
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --md-typeset-a-color: #0a5fc4;
+  --md-accent-fg-color: #0a5fc4;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-typeset-a-color: #6cb2ff;
+  --md-accent-fg-color: #6cb2ff;
+  --md-code-hl-constant-color: #ab9ff2;
+  --md-code-hl-number-color: #ee8b80;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+/* The title in the menu on phones is too faint otherwise. */
+.md-nav--primary .md-nav__title:not([for="__drawer"]) {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .md-button {
+  margin: 0 0.4rem 0.4rem 0;
+}
+
+/* Buttons: white on the website's blue, in both looks. */
+.md-typeset .md-button--primary {
+  background-color: #0a6cdb;
+  border-color: #0a6cdb;
+  color: #fff;
+}
+
+.md-typeset .md-button--primary:is(:focus, :hover) {
+  background-color: #0a5fc4;
+  border-color: #0a5fc4;
+  color: #fff;
+}
+
+/* Pictures of a phone, next to each other where there is room. */
+.phones p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.phones img {
+  border-radius: 1rem;
+  height: auto;
+  width: 14rem;
+}
+
+/* Options in tables stay in one piece. A table that gets too wide can be scrolled. */
+.md-typeset table:not([class]) code {
+  white-space: nowrap;
+}
+
+/* On phones, whole commands instead of ones cut off by the Copy button. What a command
+   prints keeps its lines, or its columns would no longer line up. */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .language-bash pre > code {
+    overflow-wrap: anywhere;
+    padding-right: 2.6em;
+    white-space: pre-wrap;
+  }
+}
