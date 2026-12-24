@@ -42,7 +42,7 @@ This adds a link to the tool in `/usr/local/bin`. Whenever you update the app, y
 
 ### On a build server
 
-The tool also works on a Mac without the app:
+The tool also works on a Mac without the app, for example on a Jenkins agent or a self-hosted GitHub Actions runner:
 
 1. Download `appboxcli.zip` from the [latest release](https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation/releases/latest) and unpack it.
 2. Run the installer in the unpacked folder:
@@ -60,7 +60,7 @@ The tool also works on a Mac without the app:
     appboxcli login
     ```
 
-    It opens your browser. Allow access and paste the code into the terminal.
+    It opens your browser and also prints the address, so over SSH you can open it on another computer. Allow access and paste the code into the terminal.
 
 The login is stored in the Keychain of the user who runs this command, so run your builds as the same user. A server that starts empty for every build, like those hosted by GitHub, can't keep the login. Use a Mac of your own instead (a self-hosted runner).
 
@@ -275,6 +275,13 @@ If it is, `/usr/local/bin` is missing in the `PATH` of your terminal or build se
 #### "Not logged in to Dropbox" or "StorageError error 6" { #not-logged-in }
 
 Run `appboxcli login`, as the same user who runs your builds. If it says that you are already logged in, run `appboxcli logout` first.
+
+If it works in Terminal but not in your build, the Keychain is probably locked there. Unlock it before the upload, with the password of the Mac from the secrets of your build server:
+
+```bash
+security unlock-keychain -p "$KEYCHAIN_PASSWORD" \
+  ~/Library/Keychains/login.keychain-db
+```
 
 #### "Unknown option" { #unknown-option }
 

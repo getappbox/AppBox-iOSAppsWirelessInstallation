@@ -3,6 +3,11 @@
 [data-md-color-scheme="default"][data-md-color-primary] {
   --md-typeset-a-color: #0a5fc4;
   --md-accent-fg-color: #0a5fc4;
+  --md-code-hl-comment-color: rgba(0, 0, 0, 0.62);
+  --md-code-hl-generic-color: rgba(0, 0, 0, 0.62);
+  --md-code-hl-operator-color: rgba(0, 0, 0, 0.62);
+  --md-code-hl-punctuation-color: rgba(0, 0, 0, 0.62);
+  --md-code-hl-variable-color: rgba(0, 0, 0, 0.62);
 }
 
 [data-md-color-scheme="slate"][data-md-color-primary] {
@@ -10,6 +15,13 @@
   --md-accent-fg-color: #6cb2ff;
   --md-code-hl-constant-color: #ab9ff2;
   --md-code-hl-number-color: #ee8b80;
+}
+
+/* Not everybody can tell a link in a sentence by its color alone. */
+.md-typeset :is(p, li, td) > a:not(.md-button) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .md-typeset h1 {
@@ -25,6 +37,19 @@
 
 .md-typeset h3 {
   font-weight: 600;
+}
+
+/* The menu of small screens waits outside of the window. While it does, the Tab key must not go there. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s, visibility 0s 0.25s;
+    visibility: hidden;
+  }
+
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s, visibility 0s;
+    visibility: visible;
+  }
 }
 
 /* The title in the menu on phones is too faint otherwise. */

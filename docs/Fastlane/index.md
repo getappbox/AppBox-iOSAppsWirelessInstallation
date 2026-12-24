@@ -13,6 +13,8 @@ The [AppBox plugin](https://github.com/getappbox/fastlane-plugin-appbox) uploads
 
 1. [Install AppBox](../GettingStarted/index.md#installation) on the Mac that runs fastlane, open it and link your Dropbox.
 2. Install the [command-line tool](../CommandLineInterface/index.md#installation), which the plugin uses: in AppBox, open **Preferences > General** and click **Install**.
+
+    On a build server you don't need the app: [install only the tool](../CommandLineInterface/index.md#on-a-build-server), run `appboxcli login` and go on with step 3.
 3. Add the plugin to your project:
 
     ```bash

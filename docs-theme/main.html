@@ -17,3 +17,9 @@
     <meta name="twitter:card" content="summary_large_image">
   {% endif %}
 {% endblock %}
+
+{#- Material leaves its search window without a name, and screen readers say nothing but "dialog". -#}
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'javascripts/extra.js' | url }}"></script>
+{% endblock %}

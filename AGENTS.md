@@ -72,7 +72,7 @@ Everything below is a format or interface with a producer in one repo and a cons
 | `AppBoxTests/` | XCTest target (pure Swift). |
 | `.github/workflows/` | `xcodebuild.yml` (build + test, on `master` and `develop`), `gh-pages.yml` (docs). |
 | `docs/` | mkdocs site (published to GitHub Pages — keep planning docs OUT of here). |
-| `docs-theme/` | One template for that site: the tags chat apps read for link previews. |
+| `docs-theme/` | One template for that site: the tags chat apps read for link previews, and our script. |
 
 **The docs are part of the app.** A push to `master` publishes them, so they describe the released version. Every released version opens them from its help buttons, so never remove or rename a page or an anchor without leaving something at the old address:
 

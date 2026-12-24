@@ -7,6 +7,8 @@ hide:
 
 # Frequently Asked Questions (FAQ)
 
+An app doesn't install or open? Go to [Problems with installing](#problems-with-installing).
+
 ## Links and limits
 
 ### Is there an installation limit? { #installation-limit }
@@ -30,7 +32,7 @@ As large as the free space in your Dropbox. AppBox [uploads large builds in part
 
 ### How do I delete a build or switch off its link? { #delete-a-build }
 
-Select the build in the [Dashboard](../Features/dashboard.md) and click **Delete Build**. If the link has several builds, it then offers the one before. It stops working when you delete the last one. Read first [what AppBox deletes](../Features/dashboard.md#delete-a-build) in that case.
+Select the build in the [Dashboard](../Features/dashboard.md) of the Mac that uploaded it and click **Delete Build**. On a build server without the app, run `appboxcli delete`. If the link has several builds, it then offers the one before. It stops working when you delete the last one. Read first [what AppBox deletes](../Features/dashboard.md#delete-a-build) in that case.
 
 Don't delete only the files in your Dropbox if several builds share a link: the install page would still list the build.
 
@@ -38,7 +40,7 @@ Don't delete only the files in your Dropbox if several builds share a link: the 
 
 Everyone who has the link. The build goes from your Mac to your own Dropbox, and from there to your testers.
 
-AppBox's server never gets the build itself. To make the short link, it gets the name, version, build number and bundle identifier of the app, and the address of its details in your Dropbox. If you use email, Slack or Teams, it also gets the addresses and your message. See the [privacy policy](https://getappbox.com/privacy-policy/).
+AppBox's server never gets the build itself. To make the short link, it gets the name, version, build number and bundle identifier of the app, and the address of its details in your Dropbox. It also gets a short-lived access token for your Dropbox, to check that you are signed in, and doesn't store it. If you use email, Slack or Teams, it also gets the addresses and your message. See the [privacy policy](https://getappbox.com/privacy-policy/).
 
 ## Problems with installing
 
@@ -60,7 +62,9 @@ The build isn't signed for this device. Usually that means one of these:
 - The provisioning profile has expired, or the certificate was revoked.
 - The build was signed for the App Store.
 
-Testers can't fix this themselves. If the install page has **More Details > Provisioned Devices**, they can check there whether the build includes their device. If it doesn't, register the device in your [Apple Developer account](https://developer.apple.com/account/resources/devices/list), export the app again and upload the new build.
+**If somebody sent you the link:** you can't fix this on your device. Send its [ID (UDID)](#udid) to that person and ask for a new build. If the install page has **More Details > Provisioned Devices**, you can check there first whether the build includes your device.
+
+**If it is your app:** register the device in your [Apple Developer account](https://developer.apple.com/account/resources/devices/list), export the app again and upload the new build.
 
 ### "Unable to Install" or "Unable to Download App" { #unable-to-install }
 
@@ -94,9 +98,9 @@ The device needs an internet connection for this.
 
 Either the build was deleted, or Dropbox has [paused the links](#installation-limit) of the developer's account. In the second case, they work again after a while.
 
-### How do testers find the ID (UDID) of their device? { #udid }
+### How do I find the ID (UDID) of my iPhone or iPad? { #udid }
 
-Connect it to a Mac, select it in the Finder and click the line below its name until the UDID appears. A right-click copies it.
+Connect it to a Mac, select it in the Finder and click the line below its name until the UDID appears. A right-click copies it. On a Windows PC, the Apple Devices app shows it in the same way.
 
 ## About AppBox
 

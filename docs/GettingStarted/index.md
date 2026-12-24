@@ -45,7 +45,13 @@ Open AppBox, click **Connect to Dropbox** and sign in on the Dropbox website.
 
 AppBox only uses its own folder in your Dropbox, `Apps/AppBox - Build, Test and Distribute iOS Apps`. It can't see your other files.
 
+To use another account, click **Disconnect** in **Preferences > Accounts**. This also signs out the command-line tool. Links you have already sent keep working.
+
 ## Export an IPA
+
+!!! tip "Register your testers' devices first"
+
+    For ad hoc and development builds, ask every tester for the [ID (UDID) of their device](../FAQ/index.md#udid) and add it to your [Apple Developer account](https://developer.apple.com/account/resources/devices/list) before you export. The registered devices are part of the build: after you add another one, export and upload the app again.
 
 In Xcode, choose **Product > Archive**, click **Distribute App** and pick one of these methods:
 
@@ -56,10 +62,6 @@ In Xcode, choose **Product > Archive**, click **Distribute App** and pick one of
 | Enterprise | In-house | People in your organization. Needs the Apple Developer Enterprise Program |
 
 A build for App Store Connect or TestFlight can't be installed with a link.
-
-!!! tip "A new device needs a new build"
-
-    The registered devices are part of the build. After you register another device, export and upload the app again.
 
 ## How to use AppBox
 

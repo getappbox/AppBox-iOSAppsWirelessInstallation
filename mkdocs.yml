@@ -5,7 +5,7 @@ copyright: >-
   Copyright © AppBox &middot;
   <a href="https://getappbox.com">Website</a> &middot;
   <a href="https://getappbox.com/privacy-policy/">Privacy Policy</a> &middot;
-  <a href="https://getappbox.com/terms/">Terms</a>
+  <a href="https://getappbox.com/terms/">Terms&nbsp;&amp;&nbsp;Conditions</a>
 repo_url: https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation
 repo_name: AppBox
 remote_branch: gh-pages
@@ -78,7 +78,11 @@ markdown_extensions:
 plugins:
   - search:
       lang: en
-  - awesome-pages
+      # Also splits at quotation marks and slashes, or a heading such as "Unable to Install" is only found by its last words.
+      separator: '[\s\-,:!=\[\]()"/`]+|\.(?!\d)|&[lg]t;'
+  - awesome-pages:
+      # Folders with one page would show up as empty menus on phones.
+      collapse_single_pages: true
   - minify:
       minify_html: true
 
