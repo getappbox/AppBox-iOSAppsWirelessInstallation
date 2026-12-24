@@ -4,7 +4,8 @@ site_url: https://docs.getappbox.com
 copyright: >-
   Copyright © AppBox &middot;
   <a href="https://getappbox.com">Website</a> &middot;
-  <a href="https://getappbox.com/privacy-policy/">Privacy Policy</a>
+  <a href="https://getappbox.com/privacy-policy/">Privacy Policy</a> &middot;
+  <a href="https://getappbox.com/terms/">Terms</a>
 repo_url: https://github.com/getappbox/AppBox-iOSAppsWirelessInstallation
 repo_name: AppBox
 remote_branch: gh-pages
