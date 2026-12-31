@@ -62,7 +62,7 @@ The build isn't signed for this device. Usually that means one of these:
 - The provisioning profile has expired, or the certificate was revoked.
 - The build was signed for the App Store.
 
-**If somebody sent you the link:** you can't fix this on your device. Send its [ID (UDID)](#udid) to that person and ask for a new build. If the install page has **More Details > Provisioned Devices**, you can check there first whether the build includes your device.
+**If somebody sent you the link:** you can't fix this on your device. Send its [ID (UDID)](#udid) to that person and ask for a new build. If the version at the top of the install page has an arrow, you can check first whether the build includes your device: tap it and open **Provisioned Devices**.
 
 **If it is your app:** register the device in your [Apple Developer account](https://developer.apple.com/account/resources/devices/list), export the app again and upload the new build.
 
@@ -72,7 +72,7 @@ iOS doesn't say why. Check these:
 
 - the internet connection, and whether a VPN, firewall or content blocker is in the way
 - the free space on the device
-- the minimum iOS version and the supported devices, under **More Details** on the install page
+- the minimum iOS version and the supported devices (tap the version at the top of the install page)
 - the points under ["Its integrity could not be verified"](#integrity)
 
 ### The app is installed but doesn't open { #developer-mode }
